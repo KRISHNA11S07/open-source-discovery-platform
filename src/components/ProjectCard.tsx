@@ -1,7 +1,8 @@
+import { ExternalLink } from "lucide-react";
 import Link from "next/link";
+import { ProjectAddedDate } from "@/components/ProjectAddedDate";
 import { ProjectTags } from "@/components/ProjectTags";
 import {
-  formatDate,
   getIssuesUrl,
   getProjectPath,
   getRepoDetails,
@@ -13,7 +14,7 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const { owner, displayLabel } = getRepoDetails(project.repoUrl);
+  const { owner } = getRepoDetails(project.repoUrl);
 
   const goodFirstIssuesUrl = getIssuesUrl(project);
 
@@ -37,24 +38,28 @@ export function ProjectCard({ project }: ProjectCardProps) {
             href={project.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="link text-sm font-medium break-all"
+            className="link inline-flex items-center gap-1 text-sm font-medium"
           >
-            {displayLabel}
-            <span className="sr-only"> (opens in a new tab)</span>
+            <span>
+              View <span className="sr-only">{project.name}</span> on GitHub{" "}
+              <span className="sr-only">(opens in a new tab)</span>
+            </span>
+            <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
           </a>
           <a
             href={goodFirstIssuesUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="link text-sm font-medium"
+            className="link inline-flex items-center gap-1 text-sm font-medium"
           >
-            Good first issues
-            <span className="sr-only"> (opens in a new tab)</span>
+            Good first issues{" "}
+            <span className="sr-only">
+              for {project.name} (opens in a new tab)
+            </span>
+            <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
           </a>
         </div>
-        <time dateTime={project.addedOn}>
-          Added {formatDate(project.addedOn)}
-        </time>
+        <ProjectAddedDate addedOn={project.addedOn} />
       </div>
     </article>
   );

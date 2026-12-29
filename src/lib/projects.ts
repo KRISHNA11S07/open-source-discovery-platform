@@ -139,32 +139,12 @@ export function getProjectStructuredData(project: Project) {
   };
 }
 
-export function getRepoDetails(repoUrl: string): {
-  owner: string;
-  displayLabel: string;
-} {
+export function getRepoDetails(repoUrl: string): { owner: string } {
   try {
     const parsed = new URL(repoUrl);
-    const segments = parsed.pathname.split("/").filter(Boolean);
-    const owner = segments[0] ?? "";
-    const repo = (segments[1] ?? "").replace(/\.git$/i, "");
-
-    if (owner && repo) {
-      return {
-        owner,
-        displayLabel: `${parsed.hostname}/${owner}/${repo}`,
-      };
-    }
-
-    return {
-      owner,
-      displayLabel: `${parsed.hostname}${parsed.pathname}`.replace(/\/+$/, ""),
-    };
+    return { owner: parsed.pathname.split("/").find(Boolean) ?? "" };
   } catch {
-    return {
-      owner: "",
-      displayLabel: repoUrl.replace(/^https?:\/\//, ""),
-    };
+    return { owner: "" };
   }
 }
 
